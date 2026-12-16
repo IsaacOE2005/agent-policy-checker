@@ -1,0 +1,17 @@
+{
+  "agents": {
+    "code-helper": {
+      "owner": "isaac",
+      "allowed": { "github": ["read", "comment"] },
+      "denied":  { "github": ["delete"] }
+    },
+    "report-bot": {
+      "owner": null,
+      "allowed": { "jira": ["read"] }
+    },
+    "deploy-agent": {
+      "owner": "sam",
+      "allowed": { "aws": ["read", "deploy"] }
+    }
+  }
+}
