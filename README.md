@@ -1,5 +1,4 @@
 
-cat > README.md <<'EOF'
 # Agent Access Policy Checker
 
 ## Overview
@@ -12,11 +11,9 @@ It was built as an independent learning project inspired by the Discover, Govern
 
 ## Features
 
-The checker identifies six types of security and governance concerns:
-
 - **Shadow Agents:** Detects agents performing actions without being registered in the access policy.
 - **Denied Actions:** Flags agents attempting explicitly prohibited actions.
-- **Unauthorized Actions:** Identifies actions that are not included in an agent's allowed permissions.
+- **Unauthorized Actions:** Identifies actions not included in an agent's allowed permissions.
 - **Missing Ownership:** Detects agents without an assigned accountable owner.
 - **Unused Permissions:** Identifies allowed permissions that do not appear in the activity logs.
 - **Severity Classification:** Categorizes findings as HIGH, MEDIUM, or LOW.
@@ -25,11 +22,12 @@ The checker identifies six types of security and governance concerns:
 
 ```text
 agent-policy-checker/
-├── policy.json       # Defines agent ownership and access permissions
-├── agent_logs.json   # Contains sample AI agent activity logs
-├── checker.py       # Evaluates activity against access policies
-├── report.json      # Generated security findings
-└── README.md        # Project documentation
+├── policy.json
+├── agent_logs.json
+├── checker.py
+├── report.json
+├── .gitignore
+└── README.md
 ```
 
 ## Requirements
@@ -44,10 +42,10 @@ No external Python packages are required for the core checker.
 1. Clone the repository:
 
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/IsaacOE2005/agent-policy-checker.git
    ```
 
-2. Navigate into the project directory:
+2. Navigate into the project:
 
    ```bash
    cd agent-policy-checker
@@ -59,9 +57,7 @@ No external Python packages are required for the core checker.
    python3 checker.py
    ```
 
-4. Review the findings printed in the terminal.
-
-5. Open `report.json` to inspect the generated security report:
+4. Review the generated findings:
 
    ```bash
    cat report.json
@@ -69,10 +65,8 @@ No external Python packages are required for the core checker.
 
 ## How It Works
 
-The project uses three main components:
-
 1. **Access Policy (`policy.json`):** Defines each agent, its owner, and its allowed or denied actions.
-2. **Activity Logs (`agent_logs.json`):** Provides sample records of actions performed by AI agents.
+2. **Activity Logs (`agent_logs.json`):** Contains sample records of actions performed by AI agents.
 3. **Policy Checker (`checker.py`):** Compares logged activity against defined permissions, identifies governance issues, and generates a report.
 
 Findings are sorted by severity to help reviewers prioritize potential risks.
@@ -93,18 +87,18 @@ This is a simplified educational prototype that uses static JSON policies and sa
 
 It does not currently enforce access restrictions or connect to real AI agents, cloud services, or enterprise identity platforms.
 
-Potential future improvements include:
+Potential improvements include:
 
 - Integrating with real agent activity logs and external services.
-- Adding real-time policy enforcement to block unauthorized actions before execution.
+- Adding real-time policy enforcement to block unauthorized actions.
 - Supporting time-limited and just-in-time permissions.
 - Implementing approval workflows for sensitive actions.
 - Adding a user interface for reviewing security findings.
-- Introducing automated alerts and more detailed audit reporting.
+- Introducing automated alerts and detailed audit reporting.
 
 ## Author
 
 Isaac Emefiele
 
 Independent Python project exploring AI agent access governance and identity security.
-EOF
+
